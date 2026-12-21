@@ -378,3 +378,71 @@ footer a{color:#7dd3fc;font-weight:750}
   body{background:#fff}
   .card{box-shadow:none}
 }
+
+/* ---------- clickable progress steps (no clipping) ---------- */
+.booking-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.progress-steps{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:100%;min-width:0}
+.progress-steps li{padding:0;max-width:100%}
+.progress-btn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:7px 14px 7px 8px;font-weight:700;font-size:.86rem;color:inherit;white-space:nowrap;border-radius:99px;min-height:40px}
+.progress-btn span{flex:none}
+.progress-steps li:hover{border-color:#9fd8f5;color:var(--navy)}
+.progress-steps li.active{border-color:transparent;background:linear-gradient(140deg,#0ea5e9,#0369a1);color:#fff;box-shadow:0 12px 24px -12px rgba(14,165,233,.8)}
+.progress-steps li.active span{background:rgba(255,255,255,.22);color:#fff}
+.step-card{scroll-margin-top:96px}
+@media (max-width:980px){.booking-intro{grid-template-columns:1fr}.progress-steps{justify-content:flex-start}}
+@media (max-width:560px){
+  .progress-steps{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .progress-steps li{min-width:0}
+  .progress-btn{width:100%;justify-content:flex-start;font-size:.8rem;padding:6px 10px 6px 6px;white-space:normal;text-align:left;line-height:1.25}
+}
+
+/* ---------- info sections (fill empty space usefully) ---------- */
+.info-section{margin-top:34px}
+.info-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.info-head h2{font-size:clamp(1.55rem,3vw,2.05rem)}
+.info-head>p{color:var(--muted);max-width:34em;margin:0}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{background:linear-gradient(180deg,#fff,#fbfdfe);border:1.5px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;color:var(--ink);display:grid;gap:8px;box-shadow:var(--shadow-sm);transition:.22s var(--ease)}
+.service-card:hover{transform:translateY(-4px);border-color:#a5d8f2;box-shadow:var(--shadow)}
+.service-icon{font-size:1.9rem;line-height:1}
+.service-card h3{margin:2px 0 0;font-size:1.12rem}
+.service-card p{color:var(--muted);margin:0;font-size:.94rem}
+.service-card strong{color:var(--teal-dark)}
+.service-link{font-weight:850;color:var(--teal)}
+.split-section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px;align-items:stretch}
+.why-card{border-radius:24px;padding:32px;color:#fff;background:radial-gradient(500px 260px at 90% 0%,rgba(56,189,248,.45),transparent 60%),linear-gradient(150deg,#041c2c,var(--navy-2));box-shadow:var(--shadow-lg)}
+.why-card h2,.how-card h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:18px}
+.how-card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+.check-list{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.check-list li{padding-left:34px;position:relative}
+.check-list li::before{content:"✓";position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:rgba(74,222,128,.2);color:#4ade80;display:grid;place-items:center;font-weight:900;font-size:.8rem}
+.check-list strong{display:block}
+.check-list span{color:#b9d6e4;font-size:.93rem}
+.check-list.dark span{color:var(--muted)}
+.check-list.dark li::before{background:var(--green-soft);color:var(--green)}
+.how-steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:16px}
+.how-steps li{display:flex;gap:14px}
+.how-steps span{width:34px;height:34px;flex:none;border-radius:11px;background:linear-gradient(140deg,#0ea5e9,#0369a1);color:#fff;font-weight:900;display:grid;place-items:center}
+.how-steps p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.team-grid article{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:24px;text-align:center;box-shadow:var(--shadow-sm)}
+.team-grid .avatar{margin:0 auto 12px}
+.team-grid h3{margin:0;font-size:1.02rem}
+.team-grid p{color:var(--muted);margin:4px 0 8px;font-size:.9rem}
+.team-grid strong{color:#d97706;font-size:.9rem}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review-grid figure{margin:0;background:linear-gradient(180deg,#fff,#fbfdfe);border:1.5px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm)}
+.review-grid blockquote{margin:12px 0;font-size:1.04rem;font-weight:620;line-height:1.5}
+.review-grid figcaption{color:var(--muted);font-weight:700;font-size:.9rem}
+.info-card{margin-bottom:0}
+.hours{margin:0 0 16px;display:grid}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #edf3f6}
+.hours dt{color:var(--muted);font-weight:650}.hours dd{margin:0;font-weight:850}
+.faq-list{display:grid;gap:10px}
+.faq-list details{border:1.5px solid var(--line);border-radius:15px;padding:16px 19px;background:#fbfdfe}
+.faq-list summary{font-weight:820;cursor:pointer}
+.faq-list p{color:var(--muted);margin:10px 0 2px}
+@media (max-width:980px){.service-grid{grid-template-columns:1fr 1fr}.team-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.split-section{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.service-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr 1fr;gap:12px}.team-grid article{padding:18px 12px}.why-card,.how-card{padding:24px 20px}.info-head{gap:10px}}
+@media (max-width:380px){.team-grid{grid-template-columns:1fr}}
