@@ -581,3 +581,13 @@ document.addEventListener("DOMContentLoaded", init);
     btns.forEach(function(b){ var el=document.getElementById(b.getAttribute('data-scroll')); if(el) obs.observe(el); });
   }
 })();
+
+/* Mobile hamburger menu */
+(function(){
+  var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+  if(!btn||!menu)return;
+  function set(open){menu.hidden=!open;btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');}
+  btn.addEventListener('click',function(){set(menu.hidden);});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
