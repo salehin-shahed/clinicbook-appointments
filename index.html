@@ -1,1 +1,221 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinicBook — Appointment Booking</title><link rel="stylesheet" href="css/style.css"></head><body><header><h1>Clinic<em>Book</em></h1><p>Book your appointment in under a minute.</p></header><main><section class="card"><h2>1. Practitioner</h2><div id="docs" class="grid"></div><h2>2. Treatment</h2><div id="treats" class="grid"></div><h2>3. Day & time</h2><div id="days" class="row"></div><div id="slots" class="row"></div><h2>4. Your details</h2><input id="name" placeholder="Full name"><input id="phone" placeholder="Phone"><button id="book">Confirm booking</button><p id="msg"></p></section><section class="card"><h2>My bookings</h2><div id="mine"></div></section></main><footer>Built by <a href="https://flowcraftagency.webflow.io">FlowCraft Agency</a></footer><script src="js/data.js"></script><script src="js/app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicBook — Premium Appointment Booking for Clinics</title>
+<meta name="description" content="Book dental, physio, GP, dermatology, chiropractic and eye appointments online in under a minute. Instant reference, no phone queue.">
+<meta name="theme-color" content="#06283d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#book">Skip to booking</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#" aria-label="ClinicBook home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4.5 8h15M5 5h14a1.5 1.5 0 0 1 1.5 1.5V19A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5Z"/><path d="m9 15.5 2 2 4-4.5"/></svg></span><span>Clinic<em>Book</em></span></a>
+    <nav aria-label="Main">
+      <a href="#book">Book</a><a href="#mine">My bookings</a><a href="#admin">Clinic day view</a>
+    </nav>
+    <a class="phone" href="tel:+441134960200"><span aria-hidden="true">☎</span> 0113 496 0200</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-orb orb-a" aria-hidden="true"></div>
+  <div class="hero-orb orb-b" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Northgate Health Clinic · Leeds · Booking open</p>
+      <h1>Care that fits<br>your <span class="grad-text">calendar.</span></h1>
+      <p class="lede">Choose a practitioner, pick a real available time and get an instant booking reference — no phone queue, no waiting for a callback.</p>
+      <div class="hero-actions">
+        <a class="btn hero-cta" href="#book">Book an appointment <span aria-hidden="true">→</span></a>
+        <a class="btn hero-ghost" href="#admin">See reception view</a>
+      </div>
+      <div class="hero-points">
+        <span>✓ Instant confirmation</span><span>✓ Free cancellation up to 24h before</span><span>✓ Evening &amp; Saturday slots</span>
+      </div>
+    </div>
+
+    <div class="hero-panel" aria-label="Live booking preview">
+      <div class="panel-head">
+        <div><span class="panel-kicker">Live availability</span><strong>Next 14 days</strong></div>
+        <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span> Live</span>
+      </div>
+      <div class="hero-stats" aria-label="Clinic statistics">
+        <div><strong id="statSlots">–</strong><span>free slots</span></div>
+        <div><strong id="statPractitioners">6</strong><span>practitioners</span></div>
+        <div><strong id="statTreatments">18</strong><span>treatments</span></div>
+        <div><strong>4.8★</strong><span>patient rating</span></div>
+      </div>
+      <div class="mini-booking" aria-hidden="true">
+        <div class="mini-row"><span class="mini-avatar">SK</span><div><strong>Dr Sarah Khan</strong><span>Principal Dentist · Surgery 1</span></div><span class="mini-rating">★ 4.9</span></div>
+        <div class="mini-days"><span>Mon<b>12</b></span><span>Tue<b>13</b></span><span class="active">Wed<b>14</b></span><span>Thu<b>15</b></span><span>Fri<b>16</b></span></div>
+        <div class="mini-slots"><span>09:00</span><span class="active">09:30 ✓</span><span>10:00</span><span>11:00</span></div>
+        <div class="mini-confirm"><span class="confirm-check">✓</span><div><strong>Appointment confirmed</strong><span>Instant reference · reminder set</span></div></div>
+      </div>
+      <p class="panel-note">Real availability updates as you choose a practitioner, treatment and day below.</p>
+    </div>
+  </div>
+  <div class="wrap trust-strip" aria-label="Why patients book online">
+    <span><strong>Under 1 minute</strong> to book</span>
+    <span><strong>20% deposit</strong> secures your slot</span>
+    <span><strong>WhatsApp-ready</strong> confirmation</span>
+    <span><strong>Calendar file</strong> included</span>
+  </div>
+</section>
+
+<main class="wrap" id="book">
+  <div class="booking-intro">
+    <div>
+      <p class="section-eyebrow">Online booking</p>
+      <h2>Four simple steps to your appointment</h2>
+    </div>
+    <ol class="progress-steps" aria-label="Booking progress">
+      <li class="done"><span>1</span>Practitioner</li>
+      <li><span>2</span>Treatment</li>
+      <li><span>3</span>Day &amp; time</li>
+      <li><span>4</span>Your details</li>
+    </ol>
+  </div>
+
+  <div class="layout">
+    <div class="flow">
+      <section class="card step-card" aria-labelledby="step1">
+        <div class="step-head"><span class="step-num">1</span><div><h2 id="step1">Choose your practitioner</h2><p>Highly rated specialists, with their earliest real availability.</p></div></div>
+        <div class="toolbar">
+          <label class="grow">Search<input id="searchInput" type="search" placeholder="Name, specialty or treatment…" autocomplete="off"></label>
+          <label>Specialty
+            <select id="specialtyFilter"><option value="">All specialties</option></select>
+          </label>
+          <label>Sort by
+            <select id="sortSelect">
+              <option value="rating">Highest rated</option>
+              <option value="earliest">Earliest availability</option>
+              <option value="fee">Lowest starting fee</option>
+              <option value="experience">Most experienced</option>
+            </select>
+          </label>
+        </div>
+        <div id="practitionerGrid" class="practitioner-grid"></div>
+        <p id="noPractitioners" class="empty" hidden>No practitioner matches that search. Try a different specialty.</p>
+      </section>
+
+      <section class="card step-card" aria-labelledby="step2">
+        <div class="step-head"><span class="step-num">2</span><div><h2 id="step2">Choose a treatment</h2><p>Clear pricing and duration — no surprises at reception.</p></div></div>
+        <div id="treatmentGrid" class="treatment-grid"></div>
+      </section>
+
+      <section class="card step-card" aria-labelledby="step3">
+        <div class="step-head"><span class="step-num">3</span><div><h2 id="step3">Pick a day &amp; time</h2><p>Only genuinely bookable times are shown as available.</p></div></div>
+        <p class="hint hours-hint"><span aria-hidden="true">◷</span> Mon–Fri 09:00–17:00 (lunch 13:00–14:00) · Sat 09:00–13:00 · Sun closed. Greyed-out times are booked or past.</p>
+        <div id="dayStrip" class="day-strip" role="group" aria-label="Choose a day"></div>
+        <div id="slotGrid" class="slot-grid" role="group" aria-label="Choose a time"></div>
+        <div class="slot-footer">
+          <p id="slotMessage" class="hint" role="status"></p>
+          <button id="earliestBtn" class="btn ghost" type="button">⚡ Jump to earliest available slot</button>
+        </div>
+      </section>
+
+      <section class="card step-card" aria-labelledby="step4">
+        <div class="step-head"><span class="step-num">4</span><div><h2 id="step4">Your details</h2><p>We only ask for what reception needs to confirm your visit.</p></div></div>
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <label>Full name *<input id="patientName" type="text" autocomplete="name" placeholder="e.g. Alex Morgan"><small class="error" id="errName"></small></label>
+            <label>Mobile number *<input id="patientPhone" type="tel" autocomplete="tel" placeholder="e.g. 07700 900123"><small class="error" id="errPhone"></small></label>
+            <label>Email (for confirmation)<input id="patientEmail" type="email" autocomplete="email" placeholder="you@example.com"><small class="error" id="errEmail"></small></label>
+            <label>Patient type
+              <select id="patientType"><option>New patient</option><option>Returning patient</option></select>
+            </label>
+            <label class="wide">Reason for visit (optional)<textarea id="patientReason" rows="3" placeholder="Anything the practitioner should know before you arrive"></textarea></label>
+            <label class="check wide"><input id="reminderCheck" type="checkbox" checked><span><strong>Send me a reminder</strong><small>The day before my appointment, so I never miss it.</small></span></label>
+          </div>
+          <p id="formError" class="error form-error" role="alert"></p>
+          <button id="confirmBtn" class="btn primary big" type="submit">Confirm booking</button>
+          <p class="secure-note">🔒 Demo only — your details stay in this browser. Nothing is sent to a server.</p>
+        </form>
+        <div id="confirmation" class="confirmation" hidden></div>
+      </section>
+    </div>
+
+    <aside class="summary card" aria-label="Booking summary">
+      <div class="summary-head">
+        <p class="section-eyebrow">Live summary</p>
+        <h2>Your appointment</h2>
+      </div>
+      <dl id="summaryList"></dl>
+      <div class="summary-total"><span>Due at clinic</span><strong id="summaryDue">–</strong></div>
+      <p class="hint">A 20% deposit secures your slot and comes off the final bill. Free cancellation up to 24 hours before.</p>
+      <ul class="trust">
+        <li><span>✓</span> Instant reference — no phone queue</li>
+        <li><span>✓</span> Reminder the day before</li>
+        <li><span>✓</span> Step-free access &amp; parking on site</li>
+      </ul>
+      <div class="summary-help">
+        <strong>Need help choosing?</strong>
+        <span>Call reception and we will book you in.</span>
+        <a href="tel:+441134960200">0113 496 0200</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="card section-card" id="mine" aria-labelledby="mineTitle">
+    <div class="section-head">
+      <div><p class="section-eyebrow">Patient area</p><h2 id="mineTitle">My bookings</h2><p class="hint">Your confirmed appointments, saved on this device.</p></div>
+      <button id="clearPastBtn" class="btn ghost small" type="button">Clear past bookings</button>
+    </div>
+    <div id="myBookings"></div>
+  </section>
+
+  <section class="card section-card admin-card" id="admin" aria-labelledby="adminTitle">
+    <div class="section-head">
+      <div>
+        <p class="section-eyebrow">For the clinic team</p>
+        <h2 id="adminTitle">Clinic day view <span class="badge">staff demo</span></h2>
+        <p class="hint">What reception sees: every appointment for the day, utilisation and expected revenue. Your own bookings appear here too.</p>
+      </div>
+      <label>Day<input id="adminDate" type="date"></label>
+    </div>
+    <div class="admin-stats">
+      <div><span class="stat-icon" aria-hidden="true">▦</span><strong id="adminCount">–</strong><span>appointments</span></div>
+      <div><span class="stat-icon" aria-hidden="true">◔</span><strong id="adminUtilisation">–</strong><span>diary utilisation</span></div>
+      <div><span class="stat-icon" aria-hidden="true">£</span><strong id="adminRevenue">–</strong><span>expected revenue</span></div>
+      <div><span class="stat-icon" aria-hidden="true">★</span><strong id="adminBusiest">–</strong><span>busiest practitioner</span></div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="adminChart" width="880" height="240" aria-label="Appointments per practitioner chart"></canvas>
+    </div>
+    <div class="toolbar admin-toolbar">
+      <label class="grow">Search the day list<input id="adminSearch" type="search" placeholder="Patient or practitioner…" autocomplete="off"></label>
+      <button id="exportCsvBtn" class="btn ghost" type="button">⇩ Export day list (CSV)</button>
+    </div>
+    <div id="adminList" class="admin-list"></div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="ctaTitle">
+    <div>
+      <p class="section-eyebrow light">For clinics &amp; practices</p>
+      <h2 id="ctaTitle">Your reception desk, open 24/7.</h2>
+      <p>ClinicBook shows what a premium booking system can do for a small practice: live availability, instant references, reminders and a reception day view — all on your own website.</p>
+    </div>
+    <a class="btn hero-cta" href="https://flowcraftagency.webflow.io">Build mine with FlowCraft →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Clinic<em>Book</em></p>
+      <p>Appointment booking demo for clinics, dentists, physios and salons. All people and appointments shown are fictional.</p>
+    </div>
+    <p>Built by <a href="https://flowcraftagency.webflow.io">FlowCraft Agency</a><br>Premium Webflow websites &amp; business tools for small businesses.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
