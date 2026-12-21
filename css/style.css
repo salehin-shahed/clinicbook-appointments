@@ -453,6 +453,9 @@ p{line-height:1.65}
 .section-eyebrow{margin:0 0 10px}
 .card{padding:32px}
 .info-card h2,.why-card h2,.how-card h2{margin-bottom:22px;line-height:1.18}
+/* Payment heading gap = Visit us: same 22px heading margin, plus the 14px
+   top padding the first .hours row adds under "Visit us" (22+14=36px total) */
+.info-card .check-list{margin-top:14px}
 .check-list{gap:20px}
 .check-list li{line-height:1.55;padding-left:38px}
 .check-list li::before{top:3px;width:25px;height:25px}
@@ -479,6 +482,7 @@ p{line-height:1.65}
 .step-head{margin-bottom:24px}
 .step-head p{margin-top:6px;line-height:1.6}
 .section-head{margin-bottom:24px}
+.info-head{margin-bottom:24px}
 .section-head .hint{margin-top:8px;line-height:1.6}
 .summary dl{gap:15px}
 .summary dl>div{padding-bottom:13px}
