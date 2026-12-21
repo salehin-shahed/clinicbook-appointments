@@ -17,7 +17,7 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="#" aria-label="ClinicBook home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4.5 8h15M5 5h14a1.5 1.5 0 0 1 1.5 1.5V19A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5Z"/><path d="m9 15.5 2 2 4-4.5"/></svg></span><span>Clinic<em>Book</em></span></a>
     <nav aria-label="Main">
-      <a href="#book">Book</a><a href="#mine">My bookings</a><a href="#admin">Clinic day view</a>
+      <a href="#services">Services</a><a href="#book">Book</a><a href="#faq">FAQ</a><a href="#visit">Visit us</a><a href="#mine">My bookings</a>
     </nav>
     <a class="phone" href="tel:+441134960200"><span aria-hidden="true">☎</span> 0113 496 0200</a>
   </div>
@@ -74,17 +74,17 @@
       <p class="section-eyebrow">Online booking</p>
       <h2>Four simple steps to your appointment</h2>
     </div>
-    <ol class="progress-steps" aria-label="Booking progress">
-      <li class="done"><span>1</span>Practitioner</li>
-      <li><span>2</span>Treatment</li>
-      <li><span>3</span>Day &amp; time</li>
-      <li><span>4</span>Your details</li>
+    <ol class="progress-steps" aria-label="Booking steps">
+      <li class="done active"><button type="button" class="progress-btn" data-scroll="step-section-1" aria-current="step"><span>1</span>Practitioner</button></li>
+      <li><button type="button" class="progress-btn" data-scroll="step-section-2"><span>2</span>Treatment</button></li>
+      <li><button type="button" class="progress-btn" data-scroll="step-section-3"><span>3</span>Day &amp; time</button></li>
+      <li><button type="button" class="progress-btn" data-scroll="step-section-4"><span>4</span>Your details</button></li>
     </ol>
   </div>
 
   <div class="layout">
     <div class="flow">
-      <section class="card step-card" aria-labelledby="step1">
+      <section class="card step-card" id="step-section-1" aria-labelledby="step1">
         <div class="step-head"><span class="step-num">1</span><div><h2 id="step1">Choose your practitioner</h2><p>Highly rated specialists, with their earliest real availability.</p></div></div>
         <div class="toolbar">
           <label class="grow">Search<input id="searchInput" type="search" placeholder="Name, specialty or treatment…" autocomplete="off"></label>
@@ -104,12 +104,12 @@
         <p id="noPractitioners" class="empty" hidden>No practitioner matches that search. Try a different specialty.</p>
       </section>
 
-      <section class="card step-card" aria-labelledby="step2">
+      <section class="card step-card" id="step-section-2" aria-labelledby="step2">
         <div class="step-head"><span class="step-num">2</span><div><h2 id="step2">Choose a treatment</h2><p>Clear pricing and duration — no surprises at reception.</p></div></div>
         <div id="treatmentGrid" class="treatment-grid"></div>
       </section>
 
-      <section class="card step-card" aria-labelledby="step3">
+      <section class="card step-card" id="step-section-3" aria-labelledby="step3">
         <div class="step-head"><span class="step-num">3</span><div><h2 id="step3">Pick a day &amp; time</h2><p>Only genuinely bookable times are shown as available.</p></div></div>
         <p class="hint hours-hint"><span aria-hidden="true">◷</span> Mon–Fri 09:00–17:00 (lunch 13:00–14:00) · Sat 09:00–13:00 · Sun closed. Greyed-out times are booked or past.</p>
         <div id="dayStrip" class="day-strip" role="group" aria-label="Choose a day"></div>
@@ -120,7 +120,7 @@
         </div>
       </section>
 
-      <section class="card step-card" aria-labelledby="step4">
+      <section class="card step-card" id="step-section-4" aria-labelledby="step4">
         <div class="step-head"><span class="step-num">4</span><div><h2 id="step4">Your details</h2><p>We only ask for what reception needs to confirm your visit.</p></div></div>
         <form id="bookingForm" novalidate>
           <div class="form-grid">
@@ -161,6 +161,88 @@
       </div>
     </aside>
   </div>
+
+
+  <section class="info-section" id="services" aria-labelledby="servicesTitle">
+    <div class="info-head"><div><p class="section-eyebrow">Our services</p><h2 id="servicesTitle">Everything under one roof</h2></div><p>Six specialties, 18 treatments, clear prices before you book. Choose a service and we will take you straight to live availability.</p></div>
+    <div class="service-grid">
+      <a class="service-card" href="#book"><span class="service-icon">🦷</span><h3>Dentistry</h3><p>Check-ups, hygiene, whitening consults and urgent tooth-pain appointments.</p><strong>From £45 · 30–60 min</strong><span class="service-link">Book dentistry →</span></a>
+      <a class="service-card" href="#book"><span class="service-icon">🏃</span><h3>Physiotherapy</h3><p>Assessment, hands-on treatment, rehab plans and return-to-sport testing.</p><strong>From £55 · 45–60 min</strong><span class="service-link">Book physio →</span></a>
+      <a class="service-card" href="#book"><span class="service-icon">🩺</span><h3>General Practice</h3><p>GP consultations, annual health screens and quick follow-ups.</p><strong>From £40 · 15–60 min</strong><span class="service-link">Book GP →</span></a>
+      <a class="service-card" href="#book"><span class="service-icon">✨</span><h3>Dermatology</h3><p>Full skin and mole checks, acne plans and eczema reviews.</p><strong>From £85 · 30–45 min</strong><span class="service-link">Book skin check →</span></a>
+      <a class="service-card" href="#book"><span class="service-icon">🦴</span><h3>Chiropractic</h3><p>Back and neck assessment, gentle adjustment and mobility homework.</p><strong>From £50 · 30–45 min</strong><span class="service-link">Book chiropractic →</span></a>
+      <a class="service-card" href="#book"><span class="service-icon">👁️</span><h3>Optometry</h3><p>Comprehensive eye tests, contact-lens fitting and dry-eye care.</p><strong>From £40 · 30–45 min</strong><span class="service-link">Book eye test →</span></a>
+    </div>
+  </section>
+
+  <section class="split-section" aria-labelledby="whyTitle">
+    <div class="why-card">
+      <p class="section-eyebrow light">Why Northgate</p><h2 id="whyTitle">Why patients choose us</h2>
+      <ul class="check-list">
+        <li><strong>Real availability, not a request form</strong><span>The time you pick is the time you get, with an instant reference.</span></li>
+        <li><strong>Clear prices first</strong><span>Every treatment shows price and duration before you confirm.</span></li>
+        <li><strong>Evening and Saturday slots</strong><span>Appointments that fit around work and school.</span></li>
+        <li><strong>Step-free, central, parking on site</strong><span>42 Northgate, Leeds — two minutes from the bus interchange.</span></li>
+      </ul>
+    </div>
+    <div class="how-card">
+      <p class="section-eyebrow">How it works</p><h2>Booked in under a minute</h2>
+      <ol class="how-steps">
+        <li><span>1</span><div><strong>Choose practitioner &amp; treatment</strong><p>Filter by specialty, rating or earliest availability.</p></div></li>
+        <li><span>2</span><div><strong>Pick a real available time</strong><p>Booked and past slots are already blocked out.</p></div></li>
+        <li><span>3</span><div><strong>Get instant confirmation</strong><p>Reference, WhatsApp-ready message and calendar file.</p></div></li>
+        <li><span>4</span><div><strong>We remind you</strong><p>A reminder the day before, free cancellation up to 24 hours before.</p></div></li>
+      </ol>
+      <a class="btn primary" href="#book">Start booking →</a>
+    </div>
+  </section>
+
+  <section class="info-section" aria-labelledby="teamTitle">
+    <div class="info-head"><div><p class="section-eyebrow">Meet the team</p><h2 id="teamTitle">Practitioners patients trust</h2></div><p>Average 4.8★ across 1,800+ fictional demo reviews. Languages include Bengali, Urdu, Hindi, Mandarin, French and German.</p></div>
+    <div class="team-grid">
+      <article><span class="avatar" style="background:#0e7490">SK</span><h3>Dr Sarah Khan</h3><p>Principal Dentist · 14 yrs</p><strong>★ 4.9 · Surgery 1</strong></article>
+      <article><span class="avatar" style="background:#7c3aed">AO</span><h3>Dr Amara Osei</h3><p>GP · 16 yrs</p><strong>★ 4.9 · Consulting 2</strong></article>
+      <article><span class="avatar" style="background:#15803d">JL</span><h3>James Lee</h3><p>Senior Physiotherapist · 11 yrs</p><strong>★ 4.8 · Physio Studio</strong></article>
+      <article><span class="avatar" style="background:#be185d">PN</span><h3>Dr Priya Nair</h3><p>Consultant Dermatologist · 12 yrs</p><strong>★ 4.8 · Consulting 3</strong></article>
+    </div>
+  </section>
+
+  <section class="info-section" aria-labelledby="reviewsTitle">
+    <div class="info-head"><div><p class="section-eyebrow">Patient stories</p><h2 id="reviewsTitle">What booking feels like</h2></div><p>Demo testimonials showing the experience your patients could have.</p></div>
+    <div class="review-grid">
+      <figure><div class="stars">★★★★★</div><blockquote>“Booked a dental check-up at 10pm, seen Wednesday morning. No phone queue at all.”</blockquote><figcaption>Emma W. · Dentistry</figcaption></figure>
+      <figure><div class="stars">★★★★★</div><blockquote>“The reminder and calendar file meant I actually turned up on time for physio.”</blockquote><figcaption>Lucas M. · Physiotherapy</figcaption></figure>
+      <figure><div class="stars">★★★★★</div><blockquote>“Clear price before I booked, deposit came off the bill. Exactly as promised.”</blockquote><figcaption>Aisha R. · GP consultation</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="split-section" id="visit" aria-labelledby="visitTitle">
+    <div class="card info-card">
+      <p class="section-eyebrow">Opening hours</p><h2 id="visitTitle">Visit us</h2>
+      <dl class="hours"><div><dt>Monday – Friday</dt><dd>09:00 – 17:00</dd></div><div><dt>Lunch break</dt><dd>13:00 – 14:00</dd></div><div><dt>Saturday</dt><dd>09:00 – 13:00</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl>
+      <p class="hint">📍 42 Northgate, Leeds LS1 4AB<br>☎ <a href="tel:+441134960200">0113 496 0200</a> · Step-free access · Parking on site</p>
+    </div>
+    <div class="card info-card">
+      <p class="section-eyebrow">Payment &amp; insurance</p><h2>Simple, transparent payment</h2>
+      <ul class="check-list dark">
+        <li><strong>20% deposit secures your slot</strong><span>Deducted from your final bill at the clinic.</span></li>
+        <li><strong>Cards, contactless &amp; cash</strong><span>Pay the balance at reception after your visit.</span></li>
+        <li><strong>Insurance receipts provided</strong><span>Itemised invoice for health-insurance claims.</span></li>
+        <li><strong>Free cancellation</strong><span>Up to 24 hours before your appointment.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card section-card" id="faq" aria-labelledby="faqTitle">
+    <div class="section-head"><div><p class="section-eyebrow">Questions</p><h2 id="faqTitle">Frequently asked questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Do I need to phone to confirm?</summary><p>No. Your booking reference is your confirmation. Reception sees the same appointment in the clinic day view.</p></details>
+      <details><summary>How does the deposit work?</summary><p>A 20% deposit secures your slot and comes off the final bill. In this demo no payment is taken.</p></details>
+      <details><summary>Can I cancel or reschedule?</summary><p>Yes — free cancellation up to 24 hours before. Use My bookings above, or call reception.</p></details>
+      <details><summary>What should I bring?</summary><p>Photo ID, a list of current medication, and any insurance details if you plan to claim.</p></details>
+      <details><summary>Is parking available?</summary><p>Yes, free on-site parking and step-free access at 42 Northgate, Leeds.</p></details>
+    </div>
+  </section>
 
   <section class="card section-card" id="mine" aria-labelledby="mineTitle">
     <div class="section-head">
