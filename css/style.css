@@ -537,3 +537,27 @@ label{line-height:1.45}
 @media (max-width:380px){.topbar-inner,.footer-inner,.mobile-menu-inner{padding-left:14px;padding-right:14px}}
 @media (min-width:721px){.mobile-menu{display:none!important}}
 @media (max-width:720px){.topbar nav.mobile-menu{display:block}.topbar nav.mobile-menu[hidden]{display:none}}
+
+/* ---------- header/footer vertical breathing (owner 21 Dec) ---------- */
+html{scroll-padding-top:106px}
+.topbar-inner{padding-top:20px;padding-bottom:20px}
+.mobile-menu-inner{padding-top:16px;padding-bottom:20px}
+footer{margin-top:44px}
+.footer-inner{padding-top:56px;padding-bottom:60px;gap:36px}
+.footer-inner p{line-height:1.7}
+.footer-brand{margin-bottom:12px!important}
+section[id],.card[id],.step-card{scroll-margin-top:112px}
+@media (max-width:720px){
+  html{scroll-padding-top:100px}
+  .topbar-inner{padding-top:17px;padding-bottom:17px}
+  .footer-inner{padding-top:48px;padding-bottom:52px;gap:26px}
+  section[id],.card[id],.step-card{scroll-margin-top:106px}
+}
+@media (max-width:560px){
+  .topbar-inner{padding-top:16px;padding-bottom:16px}
+  .footer-inner{padding-top:44px;padding-bottom:48px;gap:22px}
+}
+@media (max-width:380px){
+  .topbar-inner{padding-top:15px;padding-bottom:15px}
+  .footer-inner{padding-top:40px;padding-bottom:44px}
+}
