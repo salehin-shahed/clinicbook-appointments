@@ -446,3 +446,70 @@ footer a{color:#7dd3fc;font-weight:750}
 @media (max-width:760px){.split-section{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.service-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr 1fr;gap:12px}.team-grid article{padding:18px 12px}.why-card,.how-card{padding:24px 20px}.info-head{gap:10px}}
 @media (max-width:380px){.team-grid{grid-template-columns:1fr}}
+
+/* ---------- premium spacing pass (owner 21 Dec: space hbe) ---------- */
+body{line-height:1.65}
+p{line-height:1.65}
+.section-eyebrow{margin:0 0 10px}
+.card{padding:32px}
+.info-card h2,.why-card h2,.how-card h2{margin-bottom:22px;line-height:1.18}
+.check-list{gap:20px}
+.check-list li{line-height:1.55;padding-left:38px}
+.check-list li::before{top:3px;width:25px;height:25px}
+.check-list strong{margin-bottom:5px;line-height:1.4}
+.check-list span{display:block;line-height:1.6}
+.hours div{padding:14px 0}
+.hours{margin-bottom:20px}
+.info-card .hint{line-height:1.7}
+.service-grid,.team-grid,.review-grid{gap:20px}
+.service-card{gap:11px;padding:28px}
+.service-card p{line-height:1.65}
+.team-grid article{padding:28px 22px}
+.team-grid p{margin:7px 0 11px;line-height:1.6}
+.review-grid figure{padding:30px}
+.review-grid blockquote{line-height:1.65;margin:16px 0}
+.faq-list{gap:13px}
+.faq-list details{padding:19px 22px}
+.faq-list summary{line-height:1.45}
+.faq-list p{line-height:1.7;margin:12px 0 4px}
+.how-steps{gap:20px;margin-bottom:26px}
+.how-steps p{line-height:1.65;margin-top:5px}
+.practitioner,.treatment{gap:10px;padding:22px}
+.practitioner .meta,.treatment .desc{line-height:1.6}
+.step-head{margin-bottom:24px}
+.step-head p{margin-top:6px;line-height:1.6}
+.section-head{margin-bottom:24px}
+.section-head .hint{margin-top:8px;line-height:1.6}
+.summary dl{gap:15px}
+.summary dl>div{padding-bottom:13px}
+.trust{gap:12px;margin-top:22px}
+.trust li{line-height:1.5}
+.booking-row{padding:22px;margin-bottom:16px}
+.booking-row .meta{margin-top:5px;line-height:1.6}
+.admin-stats{gap:16px;margin-bottom:20px}
+.admin-list{gap:11px}
+.admin-row{padding:15px 18px;line-height:1.5}
+.info-section{margin-top:42px}
+.split-section{gap:24px;margin-top:42px}
+.why-card,.how-card{padding:38px}
+.cta-band{padding:44px}
+.cta-band p{line-height:1.7;margin-top:14px}
+.lede{line-height:1.7}
+.hero-points{gap:12px 28px;line-height:1.55}
+.panel-note{line-height:1.65;margin-top:17px}
+.mini-confirm span{line-height:1.5}
+.confirmation{padding:26px}
+.confirmation pre{line-height:1.65;padding:18px}
+.check{padding:17px 19px;line-height:1.55}
+.check small{margin-top:4px;line-height:1.55}
+label{line-height:1.45}
+.hint{line-height:1.65}
+@media (max-width:560px){
+  .card{padding:25px 21px}
+  .check-list{gap:18px}
+  .why-card,.how-card{padding:28px 23px}
+  .service-card{padding:24px}
+  .review-grid figure{padding:25px}
+  .cta-band{padding:32px 25px}
+  .info-section,.split-section{margin-top:34px}
+}
