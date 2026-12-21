@@ -554,3 +554,30 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+/* Clickable progress steps: scroll to section + active state */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.progress-btn'));
+  if(!btns.length) return;
+  function setActive(id){
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-scroll')===id;
+      b.parentElement.classList.toggle('active',on);
+      if(on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-scroll'));
+      if(!el) return;
+      setActive(el.id);
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
+    },{rootMargin:'-30% 0px -55% 0px'});
+    btns.forEach(function(b){ var el=document.getElementById(b.getAttribute('data-scroll')); if(el) obs.observe(el); });
+  }
+})();
